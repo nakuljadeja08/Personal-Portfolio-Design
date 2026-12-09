@@ -39,7 +39,7 @@ export const fixtures: Fixture[] = [
     result: { value: "MS", label: "expected December 2026", dir: "none" },
     report: [
       "After two years at ExxonMobil I went back to school for a master's in computer science. Call it a very long pre-season.",
-      "Along the way I picked up the Snowflake and IBM data engineering certificates, plus Bloomberg Market Concepts, because if I'm going to work around money I should probably speak the language.",
+      "Along the way I picked up Databricks, Snowflake and IBM data engineering certifications, plus Bloomberg Market Concepts, because if I'm going to work around money I should probably speak the language.",
     ],
   },
   {

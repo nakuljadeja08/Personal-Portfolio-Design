@@ -17,13 +17,21 @@ export const cabinetCopy = {
   verify: "Verify ↗",
 };
 
-// Every entry comes from a certificate on file, apart from Bloomberg, which comes from the résumé.
+// Every entry comes from a certificate on file.
 // A shelf with no trophies stays hidden, so the last two appear once something goes on them.
 export const shelves: Shelf[] = [
   {
     id: "major",
     label: "Data and finance",
     trophies: [
+      {
+        name: "Databricks Certified Data Engineer Associate",
+        issuer: "Databricks",
+        date: "Dec 2026",
+        note: "The platform my ExxonMobil pipelines already ran on, except this time a proctored exam was watching, not a deadline.",
+        stat: { value: "2028", label: "valid until December" },
+        verify: "https://credentials.databricks.com/203123098",
+      },
       {
         name: "IBM Data Engineering Professional Certificate",
         issuer: "IBM · Coursera",
@@ -42,9 +50,10 @@ export const shelves: Shelf[] = [
       },
       {
         name: "Bloomberg Market Concepts",
-        issuer: "Bloomberg",
-        date: "Oct 2026",
+        issuer: "Bloomberg for Education",
+        date: "Nov 2026",
         note: "How markets work, from the people whose terminal they work on.",
+        verify: "https://portal.bloombergforeducation.com/certificates/qYwHQjnZkFLdE49dnTjnLZfC",
       },
       {
         name: "SQL (Intermediate)",

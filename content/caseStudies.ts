@@ -241,21 +241,22 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "valorant-montage",
-    title: "VALORANT Montage Pipeline",
+    title: "Flashbacks · VALORANT Montages",
     year: "2026",
-    summary: "A pipeline that watches 2.5 hours of my replays so I don't have to. It reads the kill feed, finds my kills, and cuts the montages.",
-    links: {},
+    summary: "An app that watches 2.5 hours of my replays so I don't have to. It reads the kill feed, finds my kills, and cuts the montages. Open source, and it never asks for an account.",
+    links: { repo: "https://github.com/nakuljadeja08/valorant-highlights" },
     stack: ["Python", "OpenCV", "NumPy", "ffmpeg", "NVENC"],
     facts: [
       { value: "100", label: "replay clips in, about 2.5 hours of footage" },
       { value: "26/26", label: "kills found at the right time in a hand-checked sample" },
-      { value: "5", label: "videos out, from a few lines of config each" },
+      { value: "10", label: "montage styles, from a best-of to a pack of Shorts" },
     ],
     video: { youtubeId: "6dEzXrys0Pc", title: "Best Of 2025 · VALORANT montage", poster: "/images/projects/valorant-montage-best-of.jpg" },
 
     problem: [
       "I had 100 NVIDIA Instant Replay clips and wanted a montage. Doing it by hand means scrubbing through every clip to find the kills, and doing it all again for every new video idea.",
       "The obvious fix, matching my name in the kill feed, doesn't work: the feed says \"Me\" in some clips and my account name in others. So the pipeline reads the feed the way a player does, by its layout and colours, and everything after that is config.",
+      "Then it occurred to me that every VALORANT player has the same folder of clips they never watch. So the script grew into Flashbacks: one command to install, a browser app to drive it, and no account, API key or AI service anywhere. Your clips never leave your computer.",
     ],
     flows: [
       {
@@ -267,6 +268,16 @@ export const caseStudies: CaseStudy[] = [
           { name: "Select", detail: "Each video is a few lines of TOML: best-of, aces and 4Ks, Sheriff only, one agent, Shorts. Plays can be vetoed in a text file without re-running anything." },
           { name: "Render", detail: "Each play is cut once into a cached 1440p60 segment, tone-mapped from HDR on the GPU, its last kill slowed to half speed from the 120 fps source, then crossfaded into the video." },
           { name: "Publish", detail: "Titles, descriptions with one chapter per play, tags and a thumbnail per video, ready to paste into YouTube Studio." },
+        ],
+      },
+      {
+        title: "The same thing, in the browser",
+        steps: [
+          { name: "Project", detail: "Point it at the folder your recorder already saves to: NVIDIA, AMD, OBS, Medal, Outplayed. Clips are read where they are, never copied." },
+          { name: "Analyze", detail: "A quick check on the first 3 clips shows which rows it counted as yours, before you spend a minute per clip on the rest." },
+          { name: "Plays", detail: "Watch any play and drop the ones you don't want. A teammate's kill that slipped in gets a Not my kill button." },
+          { name: "Names", detail: "Weapons and agents it couldn't name come in groups, with the rows they came from. Type a name once and every project uses it." },
+          { name: "Create", detail: "Pick a style, tweak the slow-mo and transitions, see which plays it takes, and render." },
         ],
       },
     ],
@@ -284,6 +295,10 @@ export const caseStudies: CaseStudy[] = [
         why: "A game HUD is drawn the same way every time. Every threshold was measured on all the saved rows, and each stage writes a contact sheet so I can check it by eye.",
       },
       {
+        decision: "No AI, no accounts",
+        why: "Finding kills is shape and colour matching with OpenCV, so it works offline after install. Nobody should need to sign up with Riot, or anyone, to make a montage of their own clips.",
+      },
+      {
         decision: "Cache the expensive part",
         why: "Tone-mapping and slow-mo happen once per play and are shared across videos, so changing which plays go in a video re-renders in a minute or two.",
       },
@@ -296,14 +311,14 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     limits: [
-      "Recall is about 99%, not 100%: four times a IV badge shows up with no III before it, which most likely means one missed kill each.",
-      "Deaths are best-effort. The outline on a death row is short, so only about 1 in 3 is found, and they're only used to end a play early.",
-      "About 45 kills still have no weapon name: rarer guns, ability kills and bright HDR rows.",
-      "The videos have game audio only for now. Music has to be royalty-free or YouTube's Content ID claims it.",
+      "A teammate's kill over a light background is still sometimes counted as mine. That's what the Not my kill button is for.",
+      "720p recordings miss about half the kills, and colorblind modes are untested.",
+      "The videos use the game's own audio. Music has to be royalty-free or YouTube's Content ID claims it.",
     ],
     next: [
-      "Add music, with cuts nudged onto the beat.",
-      "Name the remaining weapon clusters, which takes a few minutes of labelling.",
+      "Montage effects: freeze-frames, a zoom on the kill feed, a kill counter and speed ramps.",
+      "A public test set of clips with known kills, so a change to detection has to prove it finds more, not fewer.",
+      "A single Windows app to download, a package on PyPI, and testing on macOS and AMD and Apple encoders.",
     ],
   },
 ];
