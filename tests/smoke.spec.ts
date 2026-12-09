@@ -91,6 +91,14 @@ test("the trophy cabinet links out to verify, and hides empty shelves", async ({
     "href",
     /coursera\.org\/verify\/professional-cert\//,
   );
+  await expect(section.getByRole("link", { name: /Verify Databricks Certified Data Engineer/ })).toHaveAttribute(
+    "href",
+    /credentials\.databricks\.com\//,
+  );
+  await expect(section.getByRole("link", { name: /Verify Bloomberg Market Concepts/ })).toHaveAttribute(
+    "href",
+    /bloombergforeducation\.com\/certificates\//,
+  );
   await expect(section.getByText("Co-curricular")).toHaveCount(0);
 });
 

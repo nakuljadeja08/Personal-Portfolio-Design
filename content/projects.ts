@@ -56,11 +56,11 @@ export const projects: Project[] = [
   {
     slot: "04",
     slug: "valorant-montage",
-    title: "VALORANT Montage Pipeline",
+    title: "Flashbacks · VALORANT Montages",
     year: "2026",
-    pitch: "100 replay clips, and no patience for scrubbing through them. So a script reads the kill feed, finds my kills, picks the best plays and cuts the montage. I just pick the music.",
+    pitch: "100 replay clips, and no patience for scrubbing through them. So Flashbacks reads the kill feed, finds my kills, picks the best plays and cuts the montage. It's open source now, so you can skip the scrubbing too.",
     stat: { value: "338", label: "kills found in the kill feed, none by hand" },
     stack: ["Python", "OpenCV", "NumPy", "ffmpeg"],
-    links: {},
+    links: { repo: "https://github.com/nakuljadeja08/valorant-highlights" },
   },
 ];
